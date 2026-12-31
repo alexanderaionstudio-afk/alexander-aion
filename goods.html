@@ -91,7 +91,7 @@
       <h2>Join the list.</h2>
       <p class="aa-form-intro">Add your name. I will reach out when the first run of hand-finished notebooks and stationery opens, or when a quarterly spot becomes available.</p>
       
-      <form class="aa-form" data-action="https://script.google.com/macros/s/AKfycbxfGvDzfi-smN3fZNei2QU-LGAs3MxS2ocyK13vux95S2DpxCLRMimZMc3ZzWsYt-GGWw/exec" data-status="wl-s" onsubmit="return false;">
+      <form class="aa-form" data-action="https://script.google.com/macros/s/AKfycbw-Y1Ytb7hD6UNi43lxrxzbrY43x4Vv559TaEpTDqIwReG6_6K6rf2IZWCP7w-VHB6I/exec" data-status="wl-s" onsubmit="return false;">
         <input name="formType" type="hidden" value="waitlist">
         <div class="aa-field">
           <label for="wl-n">Name</label>
@@ -161,22 +161,24 @@
       var fields = form ? form.querySelectorAll("[name]") : [];
       var params = [];
       for (var j = 0; j < fields.length; j++) {
+        if (fields[j].type === "radio" && !fields[j].checked) continue;
         params.push(encodeURIComponent(fields[j].name) + "=" + encodeURIComponent(fields[j].value));
       }
 
       fetch(endpoint, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: params.join("&")
       })
-      .then(function() {
+      .then(function(res) { return res.json(); })
+      .then(function(result) {
+        if (result.status !== "ok") throw new Error(result.status);
         if (status) { status.textContent = "Received."; status.className = "aa-form-status ok"; }
         if (form) form.reset();
         btn.disabled = false;
       })
       .catch(function(error) {
-        if (status) { status.textContent = "Error submitting."; status.className = "aa-form-status err"; }
+        if (status) { status.textContent = "Not sent. Please email studio@alexanderaion.com."; status.className = "aa-form-status err"; }
         btn.disabled = false;
       });
     };
