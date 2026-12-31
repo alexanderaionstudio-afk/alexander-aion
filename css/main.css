@@ -1371,3 +1371,64 @@ body::after {
 .aa-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 64px 24px; border-top: 1px solid var(--rule); text-align: center; }
 .aa-foot-wordmark { height: 40px; width: auto; filter: brightness(0); opacity: 0.72; }
 .aa-foot p { font-size: 15px; color: var(--muted); }
+
+.aa-spec-plain { font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+/* ---- Shared page edge, so every section lines up ---- */
+:root { --edge: max(48px, calc((100% - 1064px) / 2)); }
+
+.aa-nav, .aa-opening, .aa-subhead, .aa-catalog, .aa-about-body, .aa-form-wrap,
+.aa-faq-wrap, .aa-tech-wrap, .aa-goods-intro, .aa-shop-wrap, .aa-paths,
+.aa-contact-full, .aa-capabilities {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: var(--edge);
+  padding-right: var(--edge);
+}
+.aa-division:first-child { padding-left: max(48px, calc((100vw - 1064px) / 2)); }
+
+.aa-about-body { grid-template-columns: minmax(0, 1fr) 260px; }
+.aa-about-photo-slot { grid-column: 1 / -1; }
+.aa-about-spec { grid-column: auto; grid-row: auto; }
+
+.aa-contact-full { min-height: 0; padding-top: 152px; padding-bottom: 72px; }
+.aa-contact-full h1 { margin-bottom: 36px; }
+.aa-contact-items { margin-bottom: 36px; }
+.aa-contact-full + .aa-form-wrap { border-top: 0; }
+
+.aa-shop-grid:empty { display: none; }
+.aa-shop-section-label { margin-bottom: 0; }
+.aa-shop-grid:not(:empty) { margin-top: 44px; }
+.aa-shop-wrap { padding-bottom: 72px; }
+
+.aa-radio { position: relative; }
+.aa-radio input { width: 1px; height: 1px; }
+.aa-field label.aa-radio { display: flex; margin: 0; }
+
+/* ---- Headlines: one set of letterforms, even spacing ---- */
+.aa-opening-name, .aa-cap-name, .aa-division h2, .aa-subhead h1,
+.aa-catalog-list h2, .aa-catalog-entry h3, .aa-goods-intro h2,
+.aa-path h2, .aa-path h3, .aa-paths h2, .aa-form-wrap h2,
+.aa-contact-full h1, .aa-tech-block h3, .aa-faq-item h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  text-wrap: balance;
+}
+.aa-subhead h1, .aa-contact-full h1 { line-height: 1.02; }
+.aa-catalog-entry h3 { line-height: 1.2; }
+.aa-catalog-list h2, .aa-path h2, .aa-form-wrap h2 { line-height: 1.2; margin-bottom: 10px; }
+.aa-catalog-list h2, .aa-path h2, .aa-form-wrap h2 { font-size: 30px; }
+.aa-faq-item h3 { font-size: 22px; }
+
+@media (max-width: 700px) {
+  :root { --edge: 24px; }
+  .aa-capabilities { padding-left: 0; padding-right: 0; }
+  .aa-division:first-child { padding-left: 48px; }
+  .aa-about-body { grid-template-columns: minmax(0, 1fr); }
+  .aa-about-spec { position: static; }
+  .aa-contact-full { padding-top: 64px; padding-bottom: 56px; }
+  .aa-cap-name, .aa-cap-name a { font-size: 20px; }
+}
