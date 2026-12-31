@@ -1368,3 +1368,6 @@ body::after {
 @media (max-width: 700px) {
   .aa-colophon { padding: 60px 24px 56px; }
 }
+.aa-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 64px 24px; border-top: 1px solid var(--rule); text-align: center; }
+.aa-foot-wordmark { height: 40px; width: auto; filter: brightness(0); opacity: 0.72; }
+.aa-foot p { font-size: 15px; color: var(--muted); }
