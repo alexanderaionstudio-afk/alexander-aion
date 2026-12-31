@@ -1406,11 +1406,8 @@ body::after {
 .aa-radio input { width: 1px; height: 1px; }
 .aa-field label.aa-radio { display: flex; margin: 0; }
 
-/* ---- Headlines: one set of letterforms, even spacing ---- */
-.aa-opening-name, .aa-cap-name, .aa-division h2, .aa-subhead h1,
-.aa-catalog-list h2, .aa-catalog-entry h3, .aa-goods-intro h2,
-.aa-path h2, .aa-path h3, .aa-paths h2, .aa-form-wrap h2,
-.aa-contact-full h1, .aa-tech-block h3, .aa-faq-item h3 {
+/* ---- Logo font: page titles and the two home panels only ---- */
+.aa-opening-name, .aa-division h2, .aa-subhead h1, .aa-contact-full h1 {
   text-transform: uppercase;
   letter-spacing: 0.01em;
   font-kerning: normal;
@@ -1418,10 +1415,26 @@ body::after {
   text-wrap: balance;
 }
 .aa-subhead h1, .aa-contact-full h1 { line-height: 1.02; }
-.aa-catalog-entry h3 { line-height: 1.2; }
-.aa-catalog-list h2, .aa-path h2, .aa-form-wrap h2 { line-height: 1.2; margin-bottom: 10px; }
-.aa-catalog-list h2, .aa-path h2, .aa-form-wrap h2 { font-size: 30px; }
-.aa-faq-item h3 { font-size: 22px; }
+
+/* ---- Every other heading: text font, regular ---- */
+.aa-cap-name, .aa-catalog-list h2, .aa-catalog-entry h3, .aa-goods-intro h2,
+.aa-path h2, .aa-path h3, .aa-paths h2, .aa-form-wrap h2,
+.aa-tech-block h3, .aa-faq-item h3 {
+  font-family: var(--body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.aa-catalog-list h2, .aa-goods-intro h2, .aa-path h2, .aa-paths h2,
+.aa-form-wrap h2 { font-size: 30px; margin-bottom: 10px; }
+.aa-cap-name, .aa-catalog-entry h3, .aa-tech-block h3, .aa-path h3 { font-size: 24px; }
+.aa-faq-item h3 { font-size: 19px; }
+@media (max-width: 700px) {
+  .aa-catalog-list h2, .aa-goods-intro h2, .aa-path h2, .aa-paths h2,
+  .aa-form-wrap h2 { font-size: 26px; }
+  .aa-catalog-entry h3 { font-size: 22px; }
+}
 
 @media (max-width: 700px) {
   :root { --edge: 24px; }
@@ -1430,5 +1443,5 @@ body::after {
   .aa-about-body { grid-template-columns: minmax(0, 1fr); }
   .aa-about-spec { position: static; }
   .aa-contact-full { padding-top: 64px; padding-bottom: 56px; }
-  .aa-cap-name, .aa-cap-name a { font-size: 20px; }
+  .aa-cap-name, .aa-cap-name a { font-size: 19px; }
 }
